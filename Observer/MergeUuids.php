@@ -83,7 +83,7 @@ class MergeUuids implements ObserverInterface
             } else {
                 $this->customerSender->batchAddOrUpdateClients($mergeRequest, $storeId, self::EVENT);
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             if (!$this->loggerHelper->isExcludedFromLogging(Exclude::EXCEPTION_CLIENT_MERGE_FAIL)) {
                 $this->loggerHelper->error($e);
             }

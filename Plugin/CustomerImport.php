@@ -147,7 +147,7 @@ class CustomerImport
                     ];
                 }
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $this->loggerHelper->error($e);
         }
 
@@ -214,7 +214,7 @@ class CustomerImport
                     $this->handleDeleteEvent($email, $storeId, $queueEnabled);
                 }
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $this->loggerHelper->error($e);
         }
     }
@@ -236,7 +236,7 @@ class CustomerImport
             } else {
                 $this->eventSender->send(CustomerDelete::EVENT, $clientDeleteAccount, $storeId);
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             if (!$e instanceof ApiException) {
                 $this->loggerHelper->error($e);
             }
@@ -259,7 +259,7 @@ class CustomerImport
             } else {
                 $this->customerSender->deleteItem($customerId, $storeId, $customerId);
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             if (!$e instanceof ApiException) {
                 $this->loggerHelper->error($e);
             }
@@ -285,7 +285,7 @@ class CustomerImport
                 $ids,
                 $storeId
             );
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             if (!$e instanceof ApiException) {
                 $this->loggerHelper->error($e);
             }
@@ -322,7 +322,7 @@ class CustomerImport
                     }
                 }
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $this->loggerHelper->error($e);
         }
     }

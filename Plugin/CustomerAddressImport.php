@@ -82,7 +82,7 @@ class CustomerAddressImport
             if ($storeId && $this->synchronization->isStoreConfigured($storeId)) {
                 $this->customersToUpdate[$storeId][$customerId] = $email;
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $this->loggerHelper->error($e);
         }
 
@@ -134,7 +134,7 @@ class CustomerAddressImport
                 $ids,
                 $storeId
             );
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             if (!$e instanceof ApiException) {
                 $this->loggerHelper->error($e);
             }

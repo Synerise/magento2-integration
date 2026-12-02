@@ -119,7 +119,7 @@ class CustomerDelete implements ObserverInterface
                 );
             }
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             if (!$e instanceof ApiException) {
                 $this->loggerHelper->error($e);
             }

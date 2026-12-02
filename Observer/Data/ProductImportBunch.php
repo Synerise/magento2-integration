@@ -112,7 +112,7 @@ class ProductImportBunch implements ObserverInterface
                     );
                 }
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $this->loggerHelper->error($e);
         }
     }

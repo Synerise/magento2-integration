@@ -123,7 +123,7 @@ class CartQtyUpdate implements ObserverInterface
                     $this->sender->send(self::EVENT, $cartStatusEvent, $storeId);
                 }
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             if (!$e instanceof ApiException) {
                 $this->loggerHelper->error($e);
             }

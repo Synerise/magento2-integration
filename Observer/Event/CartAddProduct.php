@@ -132,7 +132,7 @@ class CartAddProduct implements ObserverInterface
 
             $this->processedItems[] = $quoteItem->getSku();
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             if (!$e instanceof ApiException) {
                 $this->loggerHelper->error($e);
             }

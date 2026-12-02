@@ -145,7 +145,7 @@ class ProductIndexSalability
                 if (!$this->loggerHelper->isExcludedFromLogging(Exclude::EXCEPTION_PRODUCT_NOT_FOUND)) {
                     $this->loggerHelper->warning($e->getMessage());
                 }
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 $this->loggerHelper->error($e);
             }
         }

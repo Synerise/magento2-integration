@@ -110,7 +110,7 @@ class CustomerSave implements ObserverInterface
             } else {
                 $this->sender->sendItems([$customer], $storeId);
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             if (!$e instanceof ApiException) {
                 $this->loggerHelper->error($e);
             }

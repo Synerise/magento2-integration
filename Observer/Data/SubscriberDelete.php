@@ -88,7 +88,7 @@ class SubscriberDelete implements ObserverInterface
             } else {
                 $this->sender->deleteItem($createAClientInCrmRequest, $storeId, $subscriber->getId());
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             if (!$e instanceof ApiException) {
                 $this->loggerHelper->error($e);
             }

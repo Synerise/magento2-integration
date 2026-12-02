@@ -129,7 +129,7 @@ class CartStatus implements ObserverInterface
                 $this->sender->send(self::EVENT, $cartStatusEvent, $storeId);
             }
             $this->previousParams = $cartStatusEvent->getParams();
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             if (!$e instanceof ApiException) {
                 $this->loggerHelper->error($e);
             }

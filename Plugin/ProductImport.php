@@ -103,7 +103,7 @@ class ProductImport
         ) {
             try {
                 $this->loadProductsToDelete(strtolower($rowData[Product::COL_SKU]));
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 $this->loggerHelper->error($e);
             }
         }
