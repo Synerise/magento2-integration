@@ -119,7 +119,7 @@ class ProductDelete implements ObserverInterface
                     $this->sender->deleteItem($addItemRequest, $storeId, $product->getEntityId());
                 }
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             if (!$e instanceof CatalogsApiException && !$e instanceof ApiException) {
                 $this->loggerHelper->error($e);
             }

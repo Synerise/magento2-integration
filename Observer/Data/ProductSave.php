@@ -77,7 +77,7 @@ class ProductSave implements ObserverInterface
 
         try {
             $this->publishForEachStore($observer->getEvent()->getProduct());
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $this->loggerHelper->error($e);
         }
     }

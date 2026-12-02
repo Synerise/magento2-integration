@@ -181,7 +181,7 @@ class OrderSave implements ObserverInterface
                     $this->customerSender->batchAddOrUpdateClients([$guestCustomerRequest], $storeId);
                 }
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             if (!$e instanceof ApiException) {
                 $this->loggerHelper->error($e);
             }

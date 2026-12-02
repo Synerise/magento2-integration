@@ -118,7 +118,7 @@ class WishlistRemoveProduct implements ObserverInterface
             } else {
                 $this->sender->send(self::EVENT, $customEventRequest, $storeId);
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             if (!$e instanceof ApiException) {
                 $this->loggerHelper->error($e);
             }

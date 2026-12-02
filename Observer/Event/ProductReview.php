@@ -167,7 +167,7 @@ class ProductReview implements ObserverInterface
             }
         } catch (NotFoundException|InvalidArgumentException $e) {
             return;
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             if (!$e instanceof ApiException) {
                 $this->loggerHelper->error($e);
             }

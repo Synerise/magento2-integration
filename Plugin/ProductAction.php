@@ -248,7 +248,7 @@ class ProductAction
             } else {
                 $this->productSender->deleteItem($addItemRequest, $storeId, $product->getEntityId());
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             if (!$e instanceof ApiException) {
                 $this->loggerHelper->error($e);
             }

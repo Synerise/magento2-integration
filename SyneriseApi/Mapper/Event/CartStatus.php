@@ -154,9 +154,11 @@ class CartStatus
     {
         if ($this->priceHelper->includeTax($storeId)) {
             $totals = $quote->getTotals();
-            return isset($totals['subtotal']) ? (float) $totals['subtotal']->getValue() : $quote->getSubtotal();
-        } else {
-            return $quote->getSubtotal();
+            if (isset($totals['subtotal'])) {
+                return (float) $totals['subtotal']->getValue();
+            }
         }
+
+        return (float) $quote->getSubtotal();
     }
 }

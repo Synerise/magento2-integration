@@ -122,7 +122,7 @@ class CartRemoveProduct implements ObserverInterface
             } else {
                 $this->sender->send(self::EVENT, $eventClientAction, $storeId);
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             if (!$e instanceof ApiException) {
                 $this->loggerHelper->error($e);
             }
